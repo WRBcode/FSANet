@@ -97,7 +97,7 @@ Create a `checkpoints/` directory and download three files into it:
 |---|---|---|
 | `groundingdino_swinb_cogcoor.pth` | 938 MB | <https://huggingface.co/ShilongLiu/GroundingDINO/resolve/main/groundingdino_swinb_cogcoor.pth> |
 | `sam_vit_h_4b8939.pth`            | 2.4 GB | <https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth> |
-| `fsanet_vit_h.pth` (FSANet ours)  | 2.4 GB | **[Google Drive — request access](https://drive.google.com/REPLACE_WITH_CKPT_LINK)** *(to be filled in after upload)* |
+| `fsanet_vit_h.pth` (FSANet ours)  | 2.4 GB | **Email <ruibowang953@gmail.com> to request a download link.** Please include your name, affiliation, and intended (non-commercial / academic) use. |
 
 Resulting layout:
 
