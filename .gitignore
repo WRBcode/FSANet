@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# checkpoints
+checkpoints/
+*.pth
+*.pt
+
+# data
+data/
+*.zip
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# logs
+*.log
+logs/
