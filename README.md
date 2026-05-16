@@ -20,10 +20,10 @@ Both rows are produced by `eval_coco/eval_coco.py` on COCO val2017 (5000 images)
 
 | Model            | AP       | AP_S     | AP_M     | AP_L     | Learnable Params (M) |
 |------------------|----------|----------|----------|----------|----------------------|
-| SAM-H (baseline) | **44.9** | 29.6     | 49.4     | 62.3     | 2446.00              |
+| SAM-H (baseline) | **45.0** | 29.6     | 49.4     | 62.3     | 2446.00              |
 | FSANet (ours)    | **46.2** | 28.9     | **50.7** | **64.5** | **6.20**             |
 
-> FSANet adds ~0.1 M trainable parameters on top of HQ-SAM's 6.10 M (paper Table II). The SAM-H column re-uses the public 4b8939 checkpoint; FSANet uses our `fsanet_vit_h.pth` (= training epoch 11).
+> FSANet adds ~0.1 M trainable parameters on top of HQ-SAM's 6.10 M (paper Table II). The SAM-H column re-uses the public 4b8939 checkpoint; FSANet uses our `fsanet_vit_h.pth` (= training epoch 11). The SAM-H AP displayed by `pycocotools` here is `0.450` (raw value `0.44981`); the paper Table II reports the same checkpoint as `44.9` after floor-truncation. The three size-split APs match the paper exactly.
 
 ## Repository layout
 
@@ -150,7 +150,7 @@ IoU metric: segm
  Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.645
 ```
 
-### 2) SAM-H baseline → expect **AP 44.9**
+### 2) SAM-H baseline → expect **AP 45.0**
 
 ```bash
 bash scripts/run_coco_sam_baseline.sh
@@ -171,7 +171,7 @@ Expected tail:
 
 ```
 IoU metric: segm
- Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.449
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.450
  Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.296
  Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.494
  Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.623
