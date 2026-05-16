@@ -1,0 +1,26 @@
+# Conda environment for FSANet COCO eval.
+# Tested on Ubuntu 20.04, NVIDIA RTX A6000 (driver 575.x, CUDA 12.x runtime).
+# The env itself pins PyTorch 1.13.1 + cu116 to match the wheel used during
+# the original FSANet training and inference.
+name: fsanet
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.8
+  - pip
+  - pip:
+      - torch==1.13.1+cu116
+      - torchvision==0.14.1+cu116
+      - --extra-index-url https://download.pytorch.org/whl/cu116
+      - numpy
+      - opencv-python
+      - Pillow
+      - pycocotools
+      - transformers==4.30.2
+      - timm==0.6.13
+      - addict
+      - yapf
+      - pyyaml

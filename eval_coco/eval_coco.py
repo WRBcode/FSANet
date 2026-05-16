@@ -274,13 +274,17 @@ def main(args):
 
         input_boxes = results[0]['boxes'].cpu()
         transformed_boxes = predictor.transform.apply_boxes_torch(input_boxes, sam_image.shape[:2]).to(args.device)
-        masks, _, _ = predictor.predict_torch(
-            point_coords = None,
-            point_labels = None,
-            boxes = transformed_boxes,
-            multimask_output = False,
-            rcp_features=rcps.to(predictor.device),  # 添加 rcp_features
+        # rcp_features (residue channel prior) is only consumed by FSANet's
+        # mask decoder; the vanilla SAM baseline ignores it.
+        predict_kwargs = dict(
+            point_coords=None,
+            point_labels=None,
+            boxes=transformed_boxes,
+            multimask_output=False,
         )
+        if args.use_sam_hq:
+            predict_kwargs["rcp_features"] = rcps.to(predictor.device)
+        masks, _, _ = predictor.predict_torch(**predict_kwargs)
         results[0]['masks'] = masks.cpu().numpy()
 
         cocogrounding_res = {

@@ -231,8 +231,10 @@ class SamPredictor:
             masks=mask_input,
         )
 
-        # Predict masks
-        low_res_masks, iou_predictions = self.model.mask_decoder(
+        # Predict masks. rcp_features is only consumed by the FSANet (HQ) mask
+        # decoder; vanilla MaskDecoder does not accept the kwarg, so only pass
+        # it when callers provide a value.
+        mask_decoder_kwargs = dict(
             image_embeddings=self.features,
             image_pe=self.model.prompt_encoder.get_dense_pe(),
             sparse_prompt_embeddings=sparse_embeddings,
@@ -240,8 +242,10 @@ class SamPredictor:
             multimask_output=multimask_output,
             hq_token_only=hq_token_only,
             interm_embeddings=self.interm_features,
-            rcp_features=rcp_features,  # 传递 rcp_features
         )
+        if rcp_features is not None:
+            mask_decoder_kwargs["rcp_features"] = rcp_features
+        low_res_masks, iou_predictions = self.model.mask_decoder(**mask_decoder_kwargs)
 
         # Upscale the masks to the original image resolution
         masks = self.model.postprocess_masks(low_res_masks, self.input_size, self.original_size)
