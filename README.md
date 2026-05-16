@@ -10,7 +10,7 @@ This repo lets you **reproduce the COCO row of Table II** of the paper. It conta
 - The FSANet inference code (frozen SAM-H backbone + SPM / DDAM / EEM modules)
 - The Grounding DINO + SAM zero-shot COCO eval script (drop-in support for both vanilla SAM-H and FSANet)
 - Two one-shot launchers — one for SAM-H baseline, one for FSANet
-- Access instructions for the FSANet checkpoint and the SceneX-Mini dataset
+- Access instructions for the FSANet checkpoint
 
 > Training code is **not** included. Only the pieces needed to run inference and reproduce the COCO numbers are released here.
 
@@ -202,25 +202,6 @@ All three modules live in `segment_anything/modeling/` and are invoked by `MaskD
   - `CRLP_mp.py::Channel_Reduction_SelfAttention`: max-pool-based channel-reduction attention (CRA_m)
 - **EEM — Edge Estimation Module**: a boundary BCE loss applied at *training* time; disabled and unused by this eval pipeline.
 
-## SceneX dataset (partial release)
-
-The paper introduces the **SceneX** dataset for non-ideal segmentation scenarios. We release a **public miniset** containing 2264 image / mask pairs:
-
-- **Filename:** `SceneX-Mini.zip` (~ 530 MB)
-- **Structure:** flat `im/00001.jpg` + `gt/00001.png` (5-digit IDs, deterministic shuffle, seed = 42)
-- **No train / val split** — users may split as they see fit
-- **No category labels** — file names are stripped of all origin metadata
-- **sha256:** `360ba5d28beae7174965f694214115c8598cc0276ebb1b67743b553ab112c9d2`
-
-The full 11k-image dataset described in the paper is **not** redistributed here because portions are sourced from third-party repositories with their own redistribution terms.
-
-**To request access:**
-
-1. Fill in the access form: **[Google Form](https://forms.google.com/REPLACE_WITH_FORM_LINK)** *(to be filled in after Form creation)*
-2. Once approved you will receive the Google Drive link for `SceneX-Mini.zip`
-
-By submitting the form you agree to (a) use the data for non-commercial academic research only, (b) not redistribute the dataset, (c) cite our paper if used in publications.
-
 ## Citation
 
 ```bibtex
@@ -237,4 +218,4 @@ This code builds on [SAM](https://github.com/facebookresearch/segment-anything),
 
 ## License
 
-Code is released under the Apache 2.0 License (see `LICENSE`). The SceneX miniset is released under CC BY-NC 4.0 (see the dataset README inside the zip).
+Code is released under the Apache 2.0 License (see `LICENSE`).
